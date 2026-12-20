@@ -72,9 +72,16 @@ textarea{font:inherit}body.adm{padding-bottom:0}
 <script>
 // KONFIGURASI APLIKASI — UBAH IS_PREVIEW KE false JIKA SUDAH DI-DEPLOY
 const IS_PREVIEW = true;
-const GAS_URL = "https://script.google.com/macros/s/AKfycbwTEH596NzZe-zIc5Xm52Jc_9DryFi1wI_WnaXdPg_kyznk3xIjg9ojGyB83db54sJ1/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyYucty-c5pM3fiNjTkD1qX3DWCg5WmS3ApfIPgD1Ue4OuFgYgVR_IpJyUr1vgaRHGN/exec";
 const GOOGLE_CLIENT_ID = "872142846577-5cm0icqus32tdbvl18lo2lbh0p1n5lmm.apps.googleusercontent.com"; // isi untuk mengaktifkan Login Google asli
-const WA = "6281234567890", TOKO = "Zyra";
+let TOKO = "Zyra", WA = "6281234567890", ONGKIR = 20000, FREE = 500000, SL = 0; // diisi dari Settings
+const ship = s => s >= FREE ? 0 : ONGKIR;
+function applySet(rows) {
+  const m = {}; (rows || []).forEach(r => m[String(r.kunci).toLowerCase().replace(/[^a-z0-9]/g, "")] = String(r.nilai ?? "").trim());
+  const g = (...k) => { for (const x of k) if (m[x]) return m[x] }, n = (v, d) => v !== undefined && !isNaN(+v) ? +v : d;
+  TOKO = g("namatoko", "nama", "toko") || "Zyra"; WA = (g("wa", "whatsapp") || "6281234567890").replace(/\D/g, "");
+  ONGKIR = n(g("ongkirflat", "ongkir"), 20000); FREE = n(g("gratisongkirmin"), 500000);
+}
 
 const $ = s => document.querySelector(s), rp = n => "Rp" + Number(n).toLocaleString("id-ID");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -117,6 +124,7 @@ function mock(a, d) {
     return ok({ id })
   }
   if (a === "track") { const o = ORD.find(x => x.id === d.id.toUpperCase()); return o ? ok(o) : no("Pesanan tidak ditemukan") }
+  if (a === "settings") return ok(SET);
   if (a === "ping") { STAT[d.k]++; return ok(1) }
   if (a === "dashboard") return ok({ orders: ORD, products: PROD, customers: CUS, stats: STAT });
   if (a === "list") return DB[d.e] ? ok(DB[d.e]) : no("Entitas tidak dikenal");
@@ -135,7 +143,7 @@ function mock(a, d) {
 
 /* ===== SEO ===== */
 function seo(t, d, ld) {
-  document.title = t; $('meta[name=description]').content = d; $("#can").href = location.origin + location.pathname;
+  document.title = t.replace(/Zyra/g, TOKO); $('meta[name=description]').content = d.replace(/Zyra/g, TOKO); $("#can").href = location.origin + location.pathname;
   let s = $("#ld"); if (!s) { s = document.createElement("script"); s.id = "ld"; s.type = "application/ld+json"; document.head.appendChild(s) } s.textContent = ld ? JSON.stringify(ld) : "";
 }
 
@@ -153,7 +161,7 @@ document.addEventListener("click", e => { const a = e.target.closest("a[data-l]"
 addEventListener("popstate", route);
 async function route() {
   const p = location.pathname.replace(/\/$/, "") || "/", u = p.split("/");
-  if (!PROD.length) PROD = (await api("products")).data;
+  const jobs = []; if (!PROD.length) jobs.push(api("products").then(r => { if (r.ok) PROD = r.data })); if (!SL) jobs.push(api("settings").then(r => { if (r.ok) { SL = 1; applySet(r.data) } })); await Promise.all(jobs);
   document.body.classList.toggle("adm", p === "/admin");
   if (p === "/admin") return adminView();
   if (!sessionStorage.getItem("v")) { try { sessionStorage.setItem("v", 1) } catch (e) { } api("ping", { k: "visit" }) }
@@ -161,9 +169,9 @@ async function route() {
   $("#app").innerHTML = shell(v, p);
   if (p === "/lacak") $("#tr") && $("#tr").focus();
 }
-const shell = (m, p) => `<header class="t"><div class="w"><a data-l href="/toko" class="lg"><i>Z</i>${TOKO}</a><nav class="d"><a data-l href="/toko">Beranda</a><a data-l href="/katalog">Katalog</a><a data-l href="/lacak">Lacak Pesanan</a></nav><div class="sp"></div><a data-l href="/katalog" class="ib" aria-label="Cari produk">${ic("grid")}</a><a data-l href="/keranjang" class="ib" aria-label="Keranjang">${ic("cart")}<span class="bd">${cnt()}</span></a></div></header><main class="w">${m}</main>
-<footer class="f"><div class="w"><a class="lg" data-l href="/toko"><i>Z</i>${TOKO}</a><p style="margin:8px 0 16px">Lebih dari sekadar aksesori. Ini gaya hidup.</p><p>Belanja aman • Gratis ongkir min. Rp500.000 • Retur 30 hari</p><p class="mt">© 2026 ${TOKO}. <a data-l href="/admin" style="opacity:.6">Admin</a></p></div></footer>
-<nav class="bn" aria-label="Menu utama">${[["/toko", "home", "Beranda"], ["/katalog", "grid", "Kategori"], ["/keranjang", "cart", "Keranjang"], ["/lacak", "pkg", "Pesanan"]].map(x => `<a data-l href="${x[0]}" class="${p === x[0] ? "on" : ""}">${ic(x[1])}${x[2]}</a>`).join("")}</nav>`;
+const shell = (m, p) => `<header class="t"><div class="w"><a data-l href="/" class="lg"><i>${esc(TOKO[0])}</i>${esc(TOKO)}</a><nav class="d"><a data-l href="/">Beranda</a><a data-l href="/katalog">Katalog</a><a data-l href="/lacak">Lacak Pesanan</a></nav><div class="sp"></div><a data-l href="/katalog" class="ib" aria-label="Cari produk">${ic("grid")}</a><a data-l href="/keranjang" class="ib" aria-label="Keranjang">${ic("cart")}<span class="bd">${cnt()}</span></a></div></header><main class="w">${m}</main>
+<footer class="f"><div class="w"><a class="lg" data-l href="/"><i>${esc(TOKO[0])}</i>${esc(TOKO)}</a><p style="margin:8px 0 16px">Lebih dari sekadar aksesori. Ini gaya hidup.</p><p>Belanja aman • Gratis ongkir min. ${rp(FREE)} • Retur 30 hari</p><p class="mt">© 2026 ${TOKO}. <a data-l href="/admin" style="opacity:.6">Admin</a></p></div></footer>
+<nav class="bn" aria-label="Menu utama">${[["/", "home", "Beranda"], ["/katalog", "grid", "Kategori"], ["/keranjang", "cart", "Keranjang"], ["/lacak", "pkg", "Pesanan"]].map(x => `<a data-l href="${x[0]}" class="${p === x[0] ? "on" : ""}">${ic(x[1])}${x[2]}</a>`).join("")}</nav>`;
 const card = p => `<a data-l href="/produk/${p.slug}" class="card pc"><div class="im">${p.gambar ? `<img loading="lazy" src="${esc(p.gambar)}" alt="${esc(p.nama)}">` : esc(p.nama[0])}</div><h3>${esc(p.nama)}</h3><div class="st">★ ${p.rating} <span style="color:var(--m)">(${p.terjual})</span></div><div class="pr">${rp(p.harga)}</div></a>`;
 function home() {
   seo("Zyra – Aksesori Fashion: Perhiasan, Tas, Kacamata & Jam Tangan", "Belanja aksesori fashion elegan di Zyra. Perhiasan, tas, kacamata, jam tangan, topi dan syal dengan gratis ongkir dan retur mudah.", { "@context": "https://schema.org", "@type": "Store", name: TOKO, url: location.origin });
@@ -172,7 +180,7 @@ function home() {
 <section class="ban"><small>MUSIM BARU</small><h2 class="sf">Aksesori Trendi</h2><p style="margin:6px 0 14px">Gaya segar untuk setiap momen.</p><a data-l href="/katalog" class="btn o" style="background:#fff">Lihat Koleksi</a></section>
 <div class="sec"><h2 class="sf">Terlaris</h2><a data-l href="/katalog" style="font-weight:600;color:var(--pd)">Lihat semua</a></div><div class="g">${[...PROD].sort((a, b) => b.terjual - a.terjual).slice(0, 5).map(card).join("")}</div>
 <section class="ban" style="background:#1C1917;color:#fff"><small style="color:var(--p)">PENAWARAN EKSKLUSIF</small><h2 class="sf" style="color:#fff">Diskon 30%</h2><p style="margin:6px 0 14px">Untuk aksesori pilihan.</p><a data-l href="/katalog" class="btn">Belanja</a></section>
-<div class="perk"><div>${ic("truck")}Gratis ongkir min. Rp500rb</div><div>${ic("shield")}Pembayaran aman</div><div>${ic("rot")}Retur mudah 30 hari</div><div>${ic("hs")}Bantuan 24/7</div></div>`;
+<div class="perk"><div>${ic("truck")}Gratis ongkir min. ${rp(FREE)}</div><div>${ic("shield")}Pembayaran aman</div><div>${ic("rot")}Retur mudah 30 hari</div><div>${ic("hs")}Bantuan 24/7</div></div>`;
 }
 function list(k) {
   seo((k || "Semua Produk") + " – Zyra", `Belanja ${k || "semua aksesori"} terbaik di Zyra.`);
@@ -187,16 +195,16 @@ function prod(s) {
 function cartV() {
   seo("Keranjang – Zyra", "Keranjang belanja Anda di Zyra.");
   if (!cart.length) return `<div class="cv" style="text-align:center;padding:60px 0"><h2 class="sf">Keranjang kosong</h2><p class="mt"><a data-l href="/katalog" class="btn">Mulai Belanja</a></p></div>`;
-  const ongkir = sub() >= 500000 ? 0 : 20000;
+  const ongkir = ship(sub());
   return `<h2 class="sf mt">Keranjang (${cnt()})</h2><div class="col mt">${cart.map(c => { const p = PROD.find(x => x.id === c.id); return `<div class="card cv row"><div class="im" style="width:64px;font-size:24px">${esc(p.nama[0])}</div><div style="flex:1"><b>${esc(p.nama)}</b><div class="pr">${rp(p.harga)}</div></div><div class="row"><button class="btn o" style="padding:0;width:44px" aria-label="Kurangi" onclick="qty(${p.id},-1)">−</button><b>${c.q}</b><button class="btn o" style="padding:0;width:44px" aria-label="Tambah" onclick="qty(${p.id},1)">+</button></div></div>` }).join("")}<div class="card cv"><div class="row"><span>Subtotal</span><b style="margin-left:auto">${rp(sub())}</b></div><div class="row"><span>Ongkir</span><b style="margin-left:auto">${ongkir ? rp(ongkir) : "Gratis"}</b></div><div class="row mt"><b>Total</b><b style="margin-left:auto;font-size:20px">${rp(sub() + ongkir)}</b></div><a data-l href="/checkout" class="btn f mt">Lanjut ke Checkout</a></div></div>`;
 }
 function checkout() {
   seo("Checkout – Zyra", "Selesaikan pesanan Anda.");
   if (!cart.length) return cartV();
-  return `<h2 class="sf mt">Checkout</h2><form class="card cv fl mt" onsubmit="return placeOrder(event)"><div><label for="n">Nama lengkap</label><input id="n" class="in" required autocomplete="name"></div><div><label for="t">No. WhatsApp</label><input id="t" class="in" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{8,16}"></div><div><label for="a">Alamat lengkap</label><input id="a" class="in" required autocomplete="street-address"></div><div><label for="m">Metode pembayaran</label><select id="m" class="in"><option>Transfer Bank</option><option>COD</option><option>WhatsApp</option></select></div><div class="er" id="e"></div><button class="btn f">Buat Pesanan • ${rp(sub() + (sub() >= 500000 ? 0 : 20000))}</button></form>`;
+  return `<h2 class="sf mt">Checkout</h2><form class="card cv fl mt" onsubmit="return placeOrder(event)"><div><label for="n">Nama lengkap</label><input id="n" class="in" required autocomplete="name"></div><div><label for="t">No. WhatsApp</label><input id="t" class="in" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{8,16}"></div><div><label for="a">Alamat lengkap</label><input id="a" class="in" required autocomplete="street-address"></div><div><label for="m">Metode pembayaran</label><select id="m" class="in"><option>Transfer Bank</option><option>COD</option><option>WhatsApp</option></select></div><div class="er" id="e"></div><button class="btn f">Buat Pesanan • ${rp(sub() + ship(sub()))}</button></form>`;
 }
 async function placeOrder(e) {
-  e.preventDefault(); const total = sub() + (sub() >= 500000 ? 0 : 20000), items = cart.map(c => PROD.find(p => p.id === c.id).nama + " x" + c.q).join(", ");
+  e.preventDefault(); const total = sub() + ship(sub()), items = cart.map(c => PROD.find(p => p.id === c.id).nama + " x" + c.q).join(", ");
   const d = { nama: $("#n").value, telp: $("#t").value, alamat: $("#a").value, metode: $("#m").value, total, items, cart };
   const r = await api("order", d); if (!r.ok) return $("#e").textContent = r.err;
   cart = []; save(); const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Halo ${TOKO}, pesanan ${r.data.id} atas nama ${d.nama}: ${items}. Total ${rp(total)}`)}`;
@@ -222,7 +230,7 @@ async function adminView() {
 }
 async function loginView() {
   const c = (await api("captcha")).data; A.cap = c;
-  $("#app").innerHTML = `<div class="lgn"><div class="card"><div class="lg" style="margin-bottom:6px"><i>Z</i>Zyra Admin</div><p style="color:var(--m);margin-bottom:18px">Masuk untuk mengelola toko Anda.</p>
+  $("#app").innerHTML = `<div class="lgn"><div class="card"><div class="lg" style="margin-bottom:6px"><i>${esc(TOKO[0])}</i>${esc(TOKO)} Admin</div><p style="color:var(--m);margin-bottom:18px">Masuk untuk mengelola toko Anda.</p>
 <form class="fl" onsubmit="return doLogin(event)" novalidate><div><label for="u">Username atau email</label><input id="u" class="in" autocomplete="username" required></div>
 <div><label for="p">Password</label><div class="pw"><input id="p" type="password" class="in" autocomplete="current-password" required style="padding-right:48px"><button type="button" class="ib" id="eye" aria-label="Tampilkan password" aria-pressed="false" onclick="togglePw()">${ic("eye")}</button></div></div>
 <div><label for="c">Verifikasi: <b id="cq">${esc(c.q)}</b></label><div class="row"><input id="c" class="in" inputmode="numeric" autocomplete="off" required><button type="button" class="btn o" style="padding:0;width:48px" aria-label="Soal baru" onclick="loginView()">${ic("rot")}</button></div></div>
@@ -280,7 +288,7 @@ const bcl = v => ST.includes(v) ? v : ["aktif", "ya", "tampil"].includes(v) ? "I
 function drawAdmin() {
   const d = A.d, s = A.sec, lab = (MENU.find(x => x[0] === s) || [0, 0, ""])[2], r = rng(), low = d.products.filter(p => p.stok < 20).length;
   const body = s === "overview" ? ov(d) : s === "analytics" ? an(d) : s === "reports" ? rep(d) : s === "inventory" ? inv() : crud(s);
-  $("#app").innerHTML = `<div class="ad"><div class="ovl" id="ovl" onclick="closeSb()"></div><nav class="sb" id="sb" aria-label="Menu admin"><div class="lg"><i>Z</i>Zyra</div>${MENU.map(x => `<a href="#" class="${s === x[0] ? "on" : ""}" onclick="nav('${x[0]}');return false">${ic(x[1])}${x[2]}</a>`).join("")}
+  $("#app").innerHTML = `<div class="ad"><div class="ovl" id="ovl" onclick="closeSb()"></div><nav class="sb" id="sb" aria-label="Menu admin"><div class="lg"><i>${esc(TOKO[0])}</i>${esc(TOKO)}</div>${MENU.map(x => `<a href="#" class="${s === x[0] ? "on" : ""}" onclick="nav('${x[0]}');return false">${ic(x[1])}${x[2]}</a>`).join("")}
 <div class="sw"><small>Store Performance</small><br><small>${A.per === "lalu" ? "Bulan lalu" : A.per === "bulan" ? "Bulan ini" : "30 hari"}</small><b>${rp(sumRev(inR(d.orders, r.s, r.e)))}</b>${spark(series(d, r), "#F5B301")}</div><a href="#" onclick="logout();return false">${ic("out")}Keluar</a></nav>
 <main class="mn"><div class="tb"><button class="ib mb" aria-label="Buka menu" onclick="openSb()">${ic("menu")}</button><div style="flex:1;min-width:170px"><h1>${s === "overview" ? "Selamat datang kembali!" : lab}</h1><small style="color:var(--m)">${s === "overview" ? "Ringkasan toko Anda hari ini." : "Kelola data " + lab.toLowerCase() + "."}</small></div>
 ${DASH.includes(s) ? `<select class="in sel" style="min-height:44px" aria-label="Periode" onchange="A.per=this.value;drawAdmin()"><option value="bulan" ${A.per === "bulan" ? "selected" : ""}>Bulan ini</option><option value="lalu" ${A.per === "lalu" ? "selected" : ""}>Bulan lalu</option><option value="30" ${A.per === "30" ? "selected" : ""}>30 hari terakhir</option></select>` : ""}
@@ -289,7 +297,7 @@ ${DASH.includes(s) ? `<select class="in sel" style="min-height:44px" aria-label=
 const openSb = () => { $("#sb").classList.add("open"); $("#ovl").classList.add("on") }, closeSb = () => { const a = $("#sb"); a && a.classList.remove("open"); const b = $("#ovl"); b && b.classList.remove("on") };
 const notif = () => { const l = A.d.products.filter(p => p.stok < 20); toast(l.length ? l.length + " produk stok menipis/habis: " + l.slice(0, 3).map(p => p.nama).join(", ") : "Tidak ada notifikasi") };
 async function nav(s) { A.sec = s; if (DASH.includes(s)) { const r = await api("dashboard"); if (r.ok) A.d = r.data } if (ENT[s] || s === "inventory") await load(s === "inventory" ? "products" : s); drawAdmin(); closeSb(); scrollTo(0, 0) }
-async function load(e) { const r = await api("list", { e }); if (r.ok) (A.rows = A.rows || {})[e] = r.data; else toast(r.err) }
+async function load(e) { const r = await api("list", { e }); if (r.ok) { (A.rows = A.rows || {})[e] = r.data; if (e === "settings") applySet(r.data) } else toast(r.err) }
 
 /* --- Overview --- */
 function ov(d) {
@@ -348,7 +356,7 @@ function cell(e, r, c) {
 }
 function crud(e) {
   const E = ENT[e], L = (A.rows || {})[e] || [];
-  return `<div class="hd"><input class="in" placeholder="Cari…" aria-label="Cari data" oninput="qf(this.value)" style="max-width:240px"><button class="btn" onclick="openF('${e}')">${ic("plus")} Tambah</button></div>
+  return `${e === "settings" ? '<p style="color:var(--m);font-size:13px;margin-bottom:10px">Kunci yang dipakai toko: <b>nama_toko</b>, <b>wa</b> (format 62…), <b>ongkir_flat</b>, <b>gratis_ongkir_min</b>. Perubahan langsung berlaku di toko dan dashboard.</p>' : ""}<div class="hd"><input class="in" placeholder="Cari…" aria-label="Cari data" oninput="qf(this.value)" style="max-width:240px"><button class="btn" onclick="openF('${e}')">${ic("plus")} Tambah</button></div>
 <div class="card cv mt tw"><table><thead><tr>${E.c.map(c => `<th>${lbl(E, c)}</th>`).join("")}<th>Aksi</th></tr></thead><tbody id="tb">${L.map(r => `<tr data-s="${esc(JSON.stringify(r).toLowerCase())}">${E.c.map(c => `<td>${cell(e, r, c)}</td>`).join("")}<td style="white-space:nowrap"><button class="ib" style="display:inline-grid" aria-label="Edit" onclick="openF('${e}','${esc(r[E.key])}')">${ic("edit")}</button><button class="ib" style="display:inline-grid;color:var(--bad)" aria-label="Hapus" onclick="askDel('${e}','${esc(r[E.key])}')">${ic("trash")}</button></td></tr>`).join("") || `<tr><td colspan="9">Belum ada data. Klik Tambah.</td></tr>`}</tbody></table></div>`
 }
 const qf = v => { v = v.toLowerCase(); document.querySelectorAll("#tb tr[data-s]").forEach(r => r.hidden = !r.dataset.s.includes(v)) };
