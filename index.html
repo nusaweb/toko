@@ -43,23 +43,36 @@ footer.f{background:#1C1917;color:#D6D3D1;padding:32px 0;margin-top:32px;font-si
 .lgn .card{width:100%;max-width:400px;padding:28px}.pw{position:relative}.pw button{position:absolute;right:2px;top:1px}
 .sep{display:flex;align-items:center;gap:10px;color:var(--m);font-size:13px;margin:14px 0}.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--bd)}
 .gb{background:#fff;border:1.5px solid var(--bd);color:var(--h)}
-.ad{background:var(--bgd);min-height:100vh}.sb{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--s);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}.sb a,.sb button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--m);background:none;border:0;cursor:pointer}.sb .on{color:var(--pd)}.sb .lg{display:none}
-.mn{padding:16px}.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.kp .card{padding:14px}.kp b{font-size:20px;color:var(--h);display:block}.kp small{color:var(--m)}.up{color:var(--ok);font-size:12px;font-weight:600}
-.pn{display:grid;gap:12px;margin-top:12px}.pn .card{padding:16px}.pn h3{font-size:16px;margin-bottom:12px}
-.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:8px 0}.bar i{height:8px;border-radius:9px;background:var(--info);display:block}
-.dn{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}.dn span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.2}.dn b{font-size:18px;display:block}
-.lt{list-style:none;padding:0;font-size:13px}.lt li{display:flex;align-items:center;gap:6px;margin:6px 0}.lt i{width:10px;height:10px;border-radius:50%}.lt em{margin-left:auto;font-style:normal}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}th{color:var(--m);text-align:left;font-weight:600}th,td{padding:9px 8px;border-bottom:1px solid var(--bd)}
-.bg{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}.Delivered,.Instock{background:#DCFCE7;color:#166534}.Processing{background:#DBEAFE;color:#1E40AF}.Shipped{background:#EDE9FE;color:#5B21B6}.Cancelled,.Out{background:#FEE2E2;color:#991B1B}.Pending,.Low{background:#FEF3C7;color:#92400E}
+textarea{font:inherit}body.adm{padding-bottom:0}
+.ad{background:var(--bgd);min-height:100vh}
+.sb{position:fixed;top:0;bottom:0;left:0;width:250px;z-index:40;background:var(--s);border-right:1px solid var(--bd);padding:18px 12px;display:flex;flex-direction:column;gap:2px;transform:translateX(-100%);transition:transform .25s;overflow-y:auto}.sb.open{transform:none}
+.sb a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;color:var(--b)}.sb a:hover{background:#FFF8E1}.sb a.on{background:#FFF3C4;color:var(--pd)}.sb .lg{margin:0 0 14px 8px}
+.sw{margin:auto 0 8px;padding:14px;border:1px solid var(--bd);border-radius:14px;font-size:13px}.sw b{display:block;font-size:20px;color:var(--h)}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;display:none}.ovl.on{display:block}
+.mn{padding:16px;max-width:1400px}.tb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.tb h1,.hd h1{font:700 20px "Plus Jakarta Sans",sans-serif}
+.av{width:36px;height:36px;border-radius:50%;background:var(--p);display:grid;place-items:center;font-weight:700;color:var(--onp)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kp,.pn,.m4{display:grid;gap:12px}.kp{grid-template-columns:repeat(2,1fr)}.m4{grid-template-columns:repeat(2,1fr)}.pn{margin-top:12px}.pn>*,.kp>*,.m4>*{min-width:0}
+.kp .card{padding:14px}.kp b,.m4 b{font-size:20px;color:var(--h);display:block}.kp small,.m4 small,.sw small{color:var(--m)}.kh{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ki{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}.up{color:var(--ok);font-size:12px;font-weight:600}.dw{color:var(--bad);font-size:12px;font-weight:600}
+.pn .card{padding:16px}.pn h3,.cv h3{font-size:16px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(80px,150px) 1fr auto;gap:10px;align-items:center;font-size:13px;margin:10px 0}.bar i{height:8px;border-radius:9px;background:var(--info);display:block}.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dn{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}.dn span{width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.2}.dn b{font-size:18px;display:block}
+.lt{list-style:none;padding:0;font-size:13px;flex:1;min-width:150px}.lt li{display:flex;align-items:center;gap:6px;margin:7px 0}.lt i{width:10px;height:10px;border-radius:50%}.lt em{margin-left:auto;font-style:normal}
+.dt{fill:transparent;cursor:pointer}.dt:hover{fill:#F5B301}.sel{min-height:36px;width:auto;padding:0 8px}.sm{min-height:36px;padding:0 14px;font-size:13px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}th{color:var(--m);text-align:left;font-weight:600}th,td{padding:10px 8px;border-bottom:1px solid var(--bd)}
+.bg{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.Delivered,.Instock{background:#DCFCE7;color:#166534}.Processing{background:#DBEAFE;color:#1E40AF}.Shipped{background:#EDE9FE;color:#5B21B6}.Cancelled,.Out{background:#FEE2E2;color:#991B1B}.Pending,.Low{background:#FEF3C7;color:#92400E}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;display:none;place-items:center;padding:16px}.md.on{display:grid}.md .card{width:100%;max-width:480px;max-height:90vh;overflow:auto;padding:20px}
+.tp{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13px}.tp:last-child{border:0}.tp .n{color:var(--m);width:16px}
 @media(min-width:900px){body{padding-bottom:0}nav.d{display:flex}.bn{display:none}.g{grid-template-columns:repeat(5,1fr)}.perk{grid-template-columns:repeat(4,1fr)}.hero{padding:72px 56px}.col.two{grid-template-columns:1fr 1fr}.dtl{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.ad{padding-left:230px}.sb{top:0;right:auto;bottom:auto;width:230px;flex-direction:column;padding:20px 12px;border:0;border-right:1px solid var(--bd)}.sb a,.sb button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px;font-size:14px;padding:0 14px;border-radius:12px}.sb .on{background:#FFF3C4}.sb .lg{display:flex;margin:0 0 20px 8px}.mn{padding:24px 32px}.kp{grid-template-columns:repeat(4,1fr)}.pn.c2{grid-template-columns:1.4fr 1fr}.pn.e2{grid-template-columns:1fr 1fr}}
+.ad{padding-left:250px}.sb{transform:none}.ovl{display:none!important}.mb{display:none}.mn{padding:24px 32px}.kp{grid-template-columns:repeat(4,1fr)}.m4{grid-template-columns:repeat(4,1fr)}.pn.c2{grid-template-columns:1.5fr 1fr}.pn.e2{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div id="app"></div><div id="toast" role="status" style="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1C1917;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;display:none;z-index:50"></div>
 <!-- THUMBNAIL BLOGGER (tersembunyi): <img src="URL_GAMBAR_THUMBNAIL" style="display:none"> -->
 <script>
 // KONFIGURASI APLIKASI — UBAH IS_PREVIEW KE false JIKA SUDAH DI-DEPLOY
 const IS_PREVIEW = true;
-const GAS_URL = "https://script.google.com/macros/s/AKfycbwTyPMsJLrpWGCH4RhI2vwusndpSwrRyPkBk3lbu5EF2_KH6LwhfcBMYMmsIJA07IU/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwTEH596NzZe-zIc5Xm52Jc_9DryFi1wI_WnaXdPg_kyznk3xIjg9ojGyB83db54sJ1/exec";
 const GOOGLE_CLIENT_ID = "872142846577-5cm0icqus32tdbvl18lo2lbh0p1n5lmm.apps.googleusercontent.com"; // isi untuk mengaktifkan Login Google asli
 const WA = "6281234567890", TOKO = "Zyra";
 
@@ -73,7 +86,15 @@ const toast = m => { const t = $("#toast"); t.textContent = m; t.style.display =
 const KAT = ["Perhiasan", "Tas", "Kacamata", "Jam Tangan", "Topi", "Syal"];
 let PROD = [["Anting Hoop Emas", "Perhiasan", 249000, 120, 4.8, 320], ["Kacamata Klasik", "Kacamata", 349000, 45, 4.7, 210], ["Tas Kulit Kuning", "Tas", 799000, 18, 4.9, 185], ["Jam Tangan Minimalis", "Jam Tangan", 599000, 0, 4.6, 156], ["Syal Sutra Motif", "Syal", 199000, 32, 4.5, 108], ["Topi Fedora", "Topi", 279000, 60, 4.4, 74], ["Kalung Mutiara", "Perhiasan", 329000, 25, 4.8, 92], ["Tas Selempang Mini", "Tas", 459000, 14, 4.7, 66]].map((a, i) => ({ id: i + 1, slug: a[0].toLowerCase().replace(/\s+/g, "-"), nama: a[0], kategori: a[1], harga: a[2], stok: a[3], rating: a[4], terjual: a[5], gambar: "", deskripsi: `${a[0]} berkualitas dari Zyra. Desain elegan untuk melengkapi gaya Anda setiap hari.` }));
 const ST = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
-let ORD = ["Olivia Smith", "Liam Johnson", "Ava Brown", "Noah Davis", "Emma Wilson", "Sari Dewi", "Budi Santoso", "Rina Putri"].map((n, i) => ({ id: "ORD-" + (1045 - i), nama: n, tanggal: "2026-12-" + String(20 - i).padStart(2, "0"), total: [129900, 89500, 199000, 59900, 149000, 349000, 599000, 279000][i], status: ["Delivered", "Processing", "Shipped", "Delivered", "Cancelled", "Pending", "Delivered", "Processing"][i], metode: "Transfer", items: "-" }));
+const ds = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), dago = n => { const x = new Date(); x.setDate(x.getDate() - n); return x };
+const NM = ["Olivia Smith", "Liam Johnson", "Ava Brown", "Noah Davis", "Emma Wilson", "Sari Dewi", "Budi Santoso", "Rina Putri"], T8 = [129900, 89500, 199000, 59900, 149000, 349000, 599000, 279000], S8 = ["Delivered", "Processing", "Shipped", "Delivered", "Cancelled", "Pending", "Delivered", "Processing"], tel = i => "08120000" + String(i).padStart(4, "0");
+let ORD = Array.from({ length: 26 }, (_, i) => ({ id: "ORD-" + (1070 - i), nama: NM[i % 8], telp: tel(i % 8), alamat: "Surabaya", tanggal: ds(dago(Math.floor(i * 2.3))), total: T8[i % 8] + (i % 3) * 10000, status: S8[i % 8], metode: ["Transfer Bank", "COD", "WhatsApp"][i % 3], items: PROD[i % 8].nama + " x1" }));
+let CUS = NM.map((n, i) => ({ id: i + 1, nama: n, email: n.split(" ")[0].toLowerCase() + "@mail.com", telp: tel(i), alamat: "Surabaya", total_order: 1 + (i * 3) % 4, tgl: ds(dago(5 + i * 9)) }));
+let DISC = [{ id: 1, kode: "ZYRA30", tipe: "persen", nilai: 30, min_belanja: 200000, mulai: ds(dago(5)), selesai: ds(dago(-25)), aktif: "ya" }];
+let REV = [{ id: 1, produk: "Anting Hoop Emas", nama: "Sari Dewi", rating: 5, komentar: "Bagus banget!", status: "tampil" }, { id: 2, produk: "Tas Kulit Kuning", nama: "Budi", rating: 4, komentar: "Kualitas oke.", status: "tampil" }];
+let BAN = [{ id: 1, judul: "Aksesori Trendi", subjudul: "Gaya segar untuk setiap momen", gambar: "", link: "/katalog", aktif: "ya" }];
+let SET = [{ kunci: "nama_toko", nilai: "Zyra" }, { kunci: "wa", nilai: "6281234567890" }, { kunci: "ongkir_flat", nilai: "20000" }];
+const STAT = { visit: 1240, cart: 318 }, DB = { products: PROD, orders: ORD, customers: CUS, discounts: DISC, reviews: REV, banners: BAN, settings: SET };
 
 /* ===== API ===== */
 const A = { tok: localStorage.getItem("tok") || "", sec: "overview", cap: null };
@@ -83,16 +104,33 @@ async function api(a, d = {}) {
   catch (e) { return { ok: false, err: "Koneksi gagal" } }
 }
 function mock(a, d) {
-  const ok = data => ({ ok: true, data });
+  const ok = data => ({ ok: true, data }), no = err => ({ ok: false, err }), today = () => ds(new Date());
   if (a === "products") return ok(PROD);
   if (a === "captcha") { const x = 2 + Math.random() * 7 | 0, y = 2 + Math.random() * 7 | 0; mock.c = x + y; return ok({ q: `${x} + ${y} = ?`, cid: "p" }) }
-  if (a === "login") { if (+d.captcha !== mock.c) return { ok: false, err: "Jawaban CAPTCHA salah" }; return d.user === "admin" && d.pass === "nusaweb1122" ? ok({ token: "preview", nama: "Admin" }) : { ok: false, err: "Username atau password salah" } }
+  if (a === "login") { if (+d.captcha !== mock.c) return no("Jawaban CAPTCHA salah"); return d.user === "admin" && d.pass === "nusaweb1122" ? ok({ token: "preview", nama: "Admin" }) : no("Username atau password salah") }
   if (a === "loginGoogle") return ok({ token: "preview", nama: "Admin (Google demo)" });
-  if (a === "order") { const id = "ORD-" + (1046 + ORD.length - 8); ORD.unshift({ id, nama: d.nama, tanggal: new Date().toISOString().slice(0, 10), total: d.total, status: "Pending", metode: d.metode, items: d.items }); return ok({ id }) }
-  if (a === "track") { const o = ORD.find(x => x.id === d.id.toUpperCase()); return o ? ok(o) : { ok: false, err: "Pesanan tidak ditemukan" } }
-  if (a === "dashboard") { const rev = Array.from({ length: 31 }, (_, i) => Math.round(40000 + 30000 * Math.sin(i / 4) + i * 1200 + (i * 7919 % 9) * 1500)); const sc = {}; ST.forEach(s => sc[s] = ORD.filter(o => o.status === s).length); return ok({ rev, sc, orders: ORD, products: PROD, total: ORD.reduce((s, o) => s + (o.status === "Cancelled" ? 0 : o.total), 0) }) }
-  if (a === "setStatus") { ORD.find(o => o.id === d.id).status = d.status; return ok(1) }
-  if (a === "saveProduct") { const n = { id: PROD.length + 1, slug: d.nama.toLowerCase().replace(/\s+/g, "-"), terjual: 0, rating: 5, gambar: "", deskripsi: d.nama, ...d }; PROD.push(n); return ok(n) }
+  if (a === "order") {
+    const id = "ORD-" + (Math.max(1045, ...ORD.map(o => +o.id.slice(4))) + 1);
+    (d.cart || []).forEach(c => { const p = PROD.find(x => x.id === c.id); if (p) { p.stok = Math.max(0, p.stok - c.q); p.terjual += c.q } });
+    ORD.unshift({ id, nama: d.nama, telp: d.telp, alamat: d.alamat, tanggal: today(), total: d.total, status: "Pending", metode: d.metode, items: d.items });
+    const c = CUS.find(x => x.telp === d.telp); c ? c.total_order++ : CUS.push({ id: Math.max(0, ...CUS.map(x => x.id)) + 1, nama: d.nama, email: "", telp: d.telp, alamat: d.alamat, total_order: 1, tgl: today() });
+    return ok({ id })
+  }
+  if (a === "track") { const o = ORD.find(x => x.id === d.id.toUpperCase()); return o ? ok(o) : no("Pesanan tidak ditemukan") }
+  if (a === "ping") { STAT[d.k]++; return ok(1) }
+  if (a === "dashboard") return ok({ orders: ORD, products: PROD, customers: CUS, stats: STAT });
+  if (a === "list") return DB[d.e] ? ok(DB[d.e]) : no("Entitas tidak dikenal");
+  if (a === "save") {
+    const E = ENT[d.e]; if (!E) return no("Entitas tidak dikenal");
+    const k = E.key, L = DB[d.e], row = d.row; let r = row[k] !== undefined ? L.find(x => String(x[k]) === String(row[k])) : null;
+    if (r) { const { [k]: _, ...rest } = row; Object.assign(r, rest); return ok(r) }
+    r = { ...row };
+    if (d.e === "orders") { r.id = "ORD-" + (Math.max(1045, ...L.map(o => +o.id.slice(4))) + 1); r.tanggal = today() } else if (k === "id") r.id = Math.max(0, ...L.map(x => x.id)) + 1;
+    if (d.e === "products") Object.assign(r, { slug: r.nama.toLowerCase().replace(/[^a-z0-9]+/g, "-"), rating: 5, terjual: 0 });
+    if (d.e === "customers") { r.tgl = today(); r.total_order = r.total_order || 0 }
+    d.e === "orders" ? L.unshift(r) : L.push(r); return ok(r)
+  }
+  if (a === "delete") { const k = ENT[d.e].key, L = DB[d.e], i = L.findIndex(x => String(x[k]) === String(d.id)); if (i < 0) return no("Data tidak ditemukan"); L.splice(i, 1); return ok(1) }
 }
 
 /* ===== SEO ===== */
@@ -105,7 +143,7 @@ function seo(t, d, ld) {
 let cart = []; try { cart = JSON.parse(localStorage.getItem("cart") || "[]") } catch (e) { }
 const save = () => { try { localStorage.setItem("cart", JSON.stringify(cart)) } catch (e) { } };
 const cnt = () => cart.reduce((s, c) => s + c.q, 0);
-function add(id) { const p = PROD.find(x => x.id === id); if (!p || p.stok < 1) return toast("Stok habis"); const c = cart.find(x => x.id === id); c ? c.q++ : cart.push({ id, q: 1 }); save(); toast("Ditambahkan ke keranjang"); const b = $(".bd"); if (b) b.textContent = cnt() }
+function add(id) { const p = PROD.find(x => x.id === id); if (!p || p.stok < 1) return toast("Stok habis"); const c = cart.find(x => x.id === id); c ? c.q++ : cart.push({ id, q: 1 }); save(); try { if (!sessionStorage.getItem("c")) { sessionStorage.setItem("c", 1); api("ping", { k: "cart" }) } } catch (e) { } toast("Ditambahkan ke keranjang"); const b = $(".bd"); if (b) b.textContent = cnt() }
 function qty(id, d) { const c = cart.find(x => x.id === id); c.q += d; if (c.q < 1) cart = cart.filter(x => x.id !== id); save(); route() }
 const sub = () => cart.reduce((s, c) => s + c.q * PROD.find(p => p.id === c.id).harga, 0);
 
@@ -116,14 +154,16 @@ addEventListener("popstate", route);
 async function route() {
   const p = location.pathname.replace(/\/$/, "") || "/", u = p.split("/");
   if (!PROD.length) PROD = (await api("products")).data;
+  document.body.classList.toggle("adm", p === "/admin");
   if (p === "/admin") return adminView();
+  if (!sessionStorage.getItem("v")) { try { sessionStorage.setItem("v", 1) } catch (e) { } api("ping", { k: "visit" }) }
   const v = p === "/" ? home() : u[1] === "produk" ? prod(u[2]) : p === "/keranjang" ? cartV() : p === "/checkout" ? checkout() : p === "/lacak" ? track() : u[1] === "kategori" ? list(decodeURIComponent(u[2])) : p === "/katalog" ? list("") : home();
   $("#app").innerHTML = shell(v, p);
   if (p === "/lacak") $("#tr") && $("#tr").focus();
 }
-const shell = (m, p) => `<header class="t"><div class="w"><a data-l href="/" class="lg"><i>Z</i>${TOKO}</a><nav class="d"><a data-l href="/toko">Beranda</a><a data-l href="/katalog">Katalog</a><a data-l href="/lacak">Lacak Pesanan</a></nav><div class="sp"></div><a data-l href="/katalog" class="ib" aria-label="Cari produk">${ic("grid")}</a><a data-l href="/keranjang" class="ib" aria-label="Keranjang">${ic("cart")}<span class="bd">${cnt()}</span></a></div></header><main class="w">${m}</main>
+const shell = (m, p) => `<header class="t"><div class="w"><a data-l href="/toko" class="lg"><i>Z</i>${TOKO}</a><nav class="d"><a data-l href="/toko">Beranda</a><a data-l href="/katalog">Katalog</a><a data-l href="/lacak">Lacak Pesanan</a></nav><div class="sp"></div><a data-l href="/katalog" class="ib" aria-label="Cari produk">${ic("grid")}</a><a data-l href="/keranjang" class="ib" aria-label="Keranjang">${ic("cart")}<span class="bd">${cnt()}</span></a></div></header><main class="w">${m}</main>
 <footer class="f"><div class="w"><a class="lg" data-l href="/toko"><i>Z</i>${TOKO}</a><p style="margin:8px 0 16px">Lebih dari sekadar aksesori. Ini gaya hidup.</p><p>Belanja aman • Gratis ongkir min. Rp500.000 • Retur 30 hari</p><p class="mt">© 2026 ${TOKO}. <a data-l href="/admin" style="opacity:.6">Admin</a></p></div></footer>
-<nav class="bn" aria-label="Menu utama">${[["/", "home", "Beranda"], ["/katalog", "grid", "Kategori"], ["/keranjang", "cart", "Keranjang"], ["/lacak", "pkg", "Pesanan"]].map(x => `<a data-l href="${x[0]}" class="${p === x[0] ? "on" : ""}">${ic(x[1])}${x[2]}</a>`).join("")}</nav>`;
+<nav class="bn" aria-label="Menu utama">${[["/toko", "home", "Beranda"], ["/katalog", "grid", "Kategori"], ["/keranjang", "cart", "Keranjang"], ["/lacak", "pkg", "Pesanan"]].map(x => `<a data-l href="${x[0]}" class="${p === x[0] ? "on" : ""}">${ic(x[1])}${x[2]}</a>`).join("")}</nav>`;
 const card = p => `<a data-l href="/produk/${p.slug}" class="card pc"><div class="im">${p.gambar ? `<img loading="lazy" src="${esc(p.gambar)}" alt="${esc(p.nama)}">` : esc(p.nama[0])}</div><h3>${esc(p.nama)}</h3><div class="st">★ ${p.rating} <span style="color:var(--m)">(${p.terjual})</span></div><div class="pr">${rp(p.harga)}</div></a>`;
 function home() {
   seo("Zyra – Aksesori Fashion: Perhiasan, Tas, Kacamata & Jam Tangan", "Belanja aksesori fashion elegan di Zyra. Perhiasan, tas, kacamata, jam tangan, topi dan syal dengan gratis ongkir dan retur mudah.", { "@context": "https://schema.org", "@type": "Store", name: TOKO, url: location.origin });
@@ -200,26 +240,139 @@ async function doLogin(e) {
 }
 function okLogin(d) { A.tok = d.token; localStorage.setItem("tok", d.token); adminView() }
 function logout() { A.tok = ""; localStorage.removeItem("tok"); adminView() }
+/* ===== ADMIN: DASHBOARD, MENU & CRUD ===== */
+A.per = "bulan";
+Object.assign(I, { chart: '<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>', tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L2 12V2h10l8.6 8.6a2 2 0 010 2.8zM7 7h.01"/>', star: '<path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8l-6.5 3.9 1.7-7.3L1.5 9.5 9 8.9z"/>', cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>', mega: '<path d="M3 11v2a1 1 0 001 1h2l7 4V6L6 10H4a1 1 0 00-1 1zM16 8a5 5 0 010 8"/>', dollar: '<path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>', bell: '<path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/>', menu: '<path d="M3 6h18M3 12h18M3 18h18"/>', trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>', edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>', plus: '<path d="M12 5v14M5 12h14"/>' });
+const F = (k, l, t, o, r) => ({ k, l, t: t || "text", o, r });
+const ENT = {
+  products: { t: "Products", key: "id", m: ["harga"], c: ["nama", "kategori", "harga", "stok", "status"], f: [F("nama", "Nama", "text", 0, 1), F("kategori", "Kategori", "select", KAT, 1), F("harga", "Harga (Rp)", "number", 0, 1), F("stok", "Stok", "number", 0, 1), F("gambar", "URL gambar"), F("deskripsi", "Deskripsi", "textarea"), F("status", "Status", "select", ["aktif", "nonaktif"], 1)] },
+  orders: { t: "Orders", key: "id", m: ["total"], c: ["id", "nama", "tanggal", "total", "status"], f: [F("nama", "Pelanggan", "text", 0, 1), F("telp", "Telepon"), F("alamat", "Alamat", "textarea"), F("total", "Total (Rp)", "number", 0, 1), F("metode", "Metode", "select", ["Transfer Bank", "COD", "WhatsApp"]), F("status", "Status", "select", ST, 1), F("items", "Item", "textarea")] },
+  customers: { t: "Customers", key: "id", c: ["nama", "email", "telp", "total_order", "tgl"], f: [F("nama", "Nama", "text", 0, 1), F("email", "Email", "email"), F("telp", "Telepon"), F("alamat", "Alamat", "textarea"), F("total_order", "Jumlah order", "number")] },
+  banners: { t: "Marketing (Banner)", key: "id", c: ["judul", "subjudul", "link", "aktif"], f: [F("judul", "Judul", "text", 0, 1), F("subjudul", "Subjudul"), F("gambar", "URL gambar"), F("link", "Link tujuan"), F("aktif", "Aktif", "select", ["ya", "tidak"], 1)] },
+  discounts: { t: "Discounts", key: "id", c: ["kode", "tipe", "nilai", "min_belanja", "selesai", "aktif"], f: [F("kode", "Kode", "text", 0, 1), F("tipe", "Tipe", "select", ["persen", "nominal"], 1), F("nilai", "Nilai", "number", 0, 1), F("min_belanja", "Min. belanja (Rp)", "number"), F("mulai", "Mulai", "date"), F("selesai", "Selesai", "date"), F("aktif", "Aktif", "select", ["ya", "tidak"], 1)] },
+  reviews: { t: "Reviews", key: "id", c: ["produk", "nama", "rating", "komentar", "status"], f: [F("produk", "Produk", "text", 0, 1), F("nama", "Nama pengulas", "text", 0, 1), F("rating", "Rating (1-5)", "number", 0, 1), F("komentar", "Komentar", "textarea"), F("status", "Status", "select", ["tampil", "sembunyi"], 1)] },
+  settings: { t: "Settings", key: "kunci", c: ["kunci", "nilai"], f: [F("kunci", "Kunci", "text", 0, 1), F("nilai", "Nilai", "textarea")] }
+};
+const MENU = [["overview", "home", "Overview"], ["orders", "bag", "Orders"], ["products", "box", "Products"], ["customers", "users", "Customers"], ["analytics", "chart", "Analytics"], ["banners", "mega", "Marketing"], ["discounts", "tag", "Discounts"], ["inventory", "pkg", "Inventory"], ["reviews", "star", "Reviews"], ["reports", "grid", "Reports"], ["settings", "cog", "Settings"]];
+const DASH = ["overview", "analytics", "reports"];
+
+/* --- util periode & statistik --- */
+function rng() { const n = new Date(), y = n.getFullYear(), m = n.getMonth(); let s, e; if (A.per === "bulan") { s = new Date(y, m, 1); e = new Date(y, m + 1, 1) } else if (A.per === "lalu") { s = new Date(y, m - 1, 1); e = new Date(y, m, 1) } else { e = new Date(y, m, n.getDate() + 1); s = new Date(e - 30 * 864e5) } const L = e - s; return { s, e, ps: new Date(s - L), pe: s } }
+const inR = (l, a, b) => l.filter(o => { const x = new Date(o.tanggal + "T00:00:00"); return x >= a && x < b });
+const sumRev = l => l.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total), 0);
+const pc = (a, b) => b ? Math.round((a - b) / b * 1000) / 10 : null;
+const chg = v => v === null ? "<small>belum ada pembanding</small>" : `<span class="${v >= 0 ? "up" : "dw"}">${v >= 0 ? "↑" : "↓"} ${Math.abs(v)}%</span> <small>vs periode lalu</small>`;
+const fmtS = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(".0", "") + " jt" : n >= 1e3 ? Math.round(n / 1e3) + " rb" : String(Math.round(n));
+const nice = v => { const p = 10 ** Math.floor(Math.log10(v)); return Math.ceil(v / p) * p };
+function series(d, r) { const o = [], t = new Date(), end = new Date(Math.min(r.e, new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1))); for (let x = new Date(r.s); x < end; x.setDate(x.getDate() + 1)) { const k = ds(x), l = d.orders.filter(q => q.tanggal === k); o.push({ k, v: sumRev(l), n: l.length }) } if (!o.length) o.push({ k: ds(r.s), v: 0, n: 0 }); return o }
+function chart(s) {
+  const W = 640, H = 220, L = 48, B = 26, T = 10, mx = nice(Math.max(1, ...s.map(p => p.v))), n = Math.max(1, s.length - 1), X = i => L + i * (W - L - 8) / n, Y = v => T + (H - T - B) * (1 - v / mx);
+  const grid = [0, 1, 2, 3, 4].map(i => { const v = mx * i / 4; return `<line x1="${L}" x2="${W - 8}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EDE7D6"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#78716C">${fmtS(v)}</text>` }).join("");
+  const xl = [0, .25, .5, .75, 1].map(f => { const i = Math.round(f * (s.length - 1)); return `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#78716C">${s[i].k.slice(8)}/${s[i].k.slice(5, 7)}</text>` }).join("");
+  const pts = s.map((p, i) => `${X(i)},${Y(p.v)}`).join(" "), dots = s.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="5" class="dt"><title>${p.k}: ${rp(p.v)} (${p.n} pesanan)</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik pendapatan">${grid}${xl}<polygon points="${X(0)},${Y(0)} ${pts} ${X(s.length - 1)},${Y(0)}" fill="rgba(245,179,1,.15)"/><polyline points="${pts}" fill="none" stroke="#F5B301" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>`
+}
+const spark = (s, c) => { const m = Math.max(1, ...s.map(p => p.v)), n = Math.max(1, s.length - 1); return `<svg viewBox="0 0 100 30" width="100%" height="36" preserveAspectRatio="none" aria-hidden="true"><polyline points="${s.map((p, i) => `${i * 100 / n},${28 - p.v / m * 26}`).join(" ")}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>` };
+const bar = (n, v, m, f) => `<div class="bar"><span title="${esc(n)}">${esc(n)}</span><i style="width:${Math.max(3, v / m * 100)}%"></i><b>${f ? f(v) : rp(v)}</b></div>`;
+const bcl = v => ST.includes(v) ? v : ["aktif", "ya", "tampil"].includes(v) ? "Instock" : "Out";
+
+/* --- shell --- */
 function drawAdmin() {
-  const d = A.d, n = [["overview", "home", "Overview"], ["orders", "bag", "Orders"], ["products", "box", "Products"]];
-  $("#app").innerHTML = `<div class="ad"><nav class="sb" aria-label="Menu admin"><div class="lg"><i>Z</i>Zyra</div>${n.map(x => `<a href="#" class="${A.sec === x[0] ? "on" : ""}" onclick="A.sec='${x[0]}';drawAdmin();return false">${ic(x[1])}${x[2]}</a>`).join("")}<button onclick="logout()">${ic("out")}Keluar</button></nav><main class="mn">${A.sec === "overview" ? ov(d) : A.sec === "orders" ? ordV(d) : prV(d)}</main></div>`;
+  const d = A.d, s = A.sec, lab = (MENU.find(x => x[0] === s) || [0, 0, ""])[2], r = rng(), low = d.products.filter(p => p.stok < 20).length;
+  const body = s === "overview" ? ov(d) : s === "analytics" ? an(d) : s === "reports" ? rep(d) : s === "inventory" ? inv() : crud(s);
+  $("#app").innerHTML = `<div class="ad"><div class="ovl" id="ovl" onclick="closeSb()"></div><nav class="sb" id="sb" aria-label="Menu admin"><div class="lg"><i>Z</i>Zyra</div>${MENU.map(x => `<a href="#" class="${s === x[0] ? "on" : ""}" onclick="nav('${x[0]}');return false">${ic(x[1])}${x[2]}</a>`).join("")}
+<div class="sw"><small>Store Performance</small><br><small>${A.per === "lalu" ? "Bulan lalu" : A.per === "bulan" ? "Bulan ini" : "30 hari"}</small><b>${rp(sumRev(inR(d.orders, r.s, r.e)))}</b>${spark(series(d, r), "#F5B301")}</div><a href="#" onclick="logout();return false">${ic("out")}Keluar</a></nav>
+<main class="mn"><div class="tb"><button class="ib mb" aria-label="Buka menu" onclick="openSb()">${ic("menu")}</button><div style="flex:1;min-width:170px"><h1>${s === "overview" ? "Selamat datang kembali!" : lab}</h1><small style="color:var(--m)">${s === "overview" ? "Ringkasan toko Anda hari ini." : "Kelola data " + lab.toLowerCase() + "."}</small></div>
+${DASH.includes(s) ? `<select class="in sel" style="min-height:44px" aria-label="Periode" onchange="A.per=this.value;drawAdmin()"><option value="bulan" ${A.per === "bulan" ? "selected" : ""}>Bulan ini</option><option value="lalu" ${A.per === "lalu" ? "selected" : ""}>Bulan lalu</option><option value="30" ${A.per === "30" ? "selected" : ""}>30 hari terakhir</option></select>` : ""}
+<button class="ib" aria-label="Notifikasi" onclick="notif()">${ic("bell")}${low ? `<span class="bd">${low}</span>` : ""}</button><div class="av" title="Admin">A</div></div>${body}</main><div class="md" id="md" onclick="if(event.target===this)closeM()"></div></div>`;
 }
+const openSb = () => { $("#sb").classList.add("open"); $("#ovl").classList.add("on") }, closeSb = () => { const a = $("#sb"); a && a.classList.remove("open"); const b = $("#ovl"); b && b.classList.remove("on") };
+const notif = () => { const l = A.d.products.filter(p => p.stok < 20); toast(l.length ? l.length + " produk stok menipis/habis: " + l.slice(0, 3).map(p => p.nama).join(", ") : "Tidak ada notifikasi") };
+async function nav(s) { A.sec = s; if (DASH.includes(s)) { const r = await api("dashboard"); if (r.ok) A.d = r.data } if (ENT[s] || s === "inventory") await load(s === "inventory" ? "products" : s); drawAdmin(); closeSb(); scrollTo(0, 0) }
+async function load(e) { const r = await api("list", { e }); if (r.ok) (A.rows = A.rows || {})[e] = r.data; else toast(r.err) }
+
+/* --- Overview --- */
 function ov(d) {
-  const tot = d.orders.length, cust = new Set(d.orders.map(o => o.nama)).size, aov = tot ? Math.round(d.total / tot) : 0, mx = Math.max(...d.rev), W = 600, H = 160, pts = d.rev.map((v, i) => `${i * W / 30},${H - v / mx * (H - 10)}`).join(" ");
-  const col = { Delivered: "#16A34A", Processing: "#3B6FE0", Shipped: "#8B5CF6", Cancelled: "#F59E0B", Pending: "#A8A29E" }; let acc = 0; const cg = ST.map(s => { const a = acc / tot * 100; acc += d.sc[s]; return `${col[s]} ${a}% ${acc / tot * 100}%` }).join(",");
-  const top = [...d.products].sort((a, b) => b.harga * b.terjual - a.harga * a.terjual).slice(0, 5), tm = top[0].harga * top[0].terjual;
-  return `<h1 style="font-size:22px;font-family:inherit">Selamat datang kembali! 👋</h1><p style="color:var(--m)">Ringkasan toko Anda hari ini.</p><div class="kp mt">${[["Total Pendapatan", rp(d.total), "dollar"], ["Total Pesanan", tot, "bag"], ["Total Pelanggan", cust, "users"], ["Rata-rata Order", rp(aov), "pkg"]].map(k => `<div class="card"><small>${k[0]}</small><b>${k[1]}</b><span class="up">↑ vs bulan lalu</span></div>`).join("")}</div>
-<div class="pn c2"><div class="card"><h3>Pendapatan</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik pendapatan 31 hari"><polyline points="0,${H} ${pts} ${W},${H}" fill="rgba(245,179,1,.15)" stroke="none"/><polyline points="${pts}" fill="none" stroke="#F5B301" stroke-width="3" stroke-linejoin="round"/></svg></div>
-<div class="card"><h3>Statistik Pesanan</h3><div class="row"><div class="dn" style="background:conic-gradient(${cg})"><span><div><b>${tot}</b>Pesanan</div></span></div><ul class="lt" style="flex:1">${ST.map(s => `<li><i style="background:${col[s]}"></i>${s}<em>${d.sc[s]} (${Math.round(d.sc[s] / tot * 100)}%)</em></li>`).join("")}</ul></div></div></div>
-<div class="pn e2"><div class="card"><h3>Performa Produk</h3>${top.map(p => `<div class="bar"><span>${esc(p.nama)}</span><i style="width:${p.harga * p.terjual / tm * 100}%"></i><b>${rp(p.harga * p.terjual)}</b></div>`).join("")}</div>
-<div class="card"><h3>Status Inventori</h3><table style="min-width:0">${d.products.slice(0, 6).map(p => `<tr><td>${esc(p.nama)}</td><td>${p.stok}</td><td><span class="bg ${p.stok === 0 ? "Out" : p.stok < 20 ? "Low" : "Instock"}">${p.stok === 0 ? "Habis" : p.stok < 20 ? "Menipis" : "Tersedia"}</span></td></tr>`).join("")}</table></div></div>
-<div class="card cv mt"><h3>Pesanan Terbaru</h3><div class="tw">${ordT(d.orders.slice(0, 5), 0)}</div></div>`;
+  const r = rng(), cur = inR(d.orders, r.s, r.e), prv = inR(d.orders, r.ps, r.pe), s = series(d, r), act = l => l.filter(o => o.status !== "Cancelled");
+  const rv = sumRev(cur), rv0 = sumRev(prv), av = act(cur).length ? Math.round(rv / act(cur).length) : 0, av0 = act(prv).length ? Math.round(rv0 / act(prv).length) : 0;
+  const cu = d.customers.filter(c => c.tgl < ds(r.e)).length, cu0 = d.customers.filter(c => c.tgl < ds(r.pe)).length;
+  const K = [["Total Pendapatan", rp(rv), pc(rv, rv0), "dollar", "#DBEAFE", "#3B6FE0"], ["Total Pesanan", cur.length, pc(cur.length, prv.length), "bag", "#DCFCE7", "#16A34A"], ["Total Pelanggan", cu, pc(cu, cu0), "users", "#EDE9FE", "#8B5CF6"], ["Rata-rata Order", rp(av), pc(av, av0), "pkg", "#FFEDD5", "#F59E0B"]];
+  const col = { Delivered: "#16A34A", Processing: "#3B6FE0", Shipped: "#8B5CF6", Cancelled: "#F59E0B", Pending: "#A8A29E" }, sc = {}; ST.forEach(x => sc[x] = cur.filter(o => o.status === x).length);
+  const tot = cur.length; let acc = 0; const cg = tot ? ST.map(x => { const a = acc / tot * 100; acc += sc[x]; return `${col[x]} ${a}% ${acc / tot * 100}%` }).join(",") : "#EDE7D6 0 100%";
+  const top = [...d.products].sort((a, b) => b.harga * b.terjual - a.harga * a.terjual).slice(0, 5), tm = Math.max(1, top[0] ? top[0].harga * top[0].terjual : 1), inv5 = [...d.products].sort((a, b) => a.stok - b.stok).slice(0, 5);
+  const tc = d.customers.length, nw = d.customers.filter(c => c.tgl >= ds(r.s) && c.tgl < ds(r.e)).length, rt = d.customers.filter(c => c.total_order > 1).length;
+  const cv = d.stats.visit ? (d.orders.length / d.stats.visit * 100).toFixed(2) : "0.00", ab = Math.max(0, d.stats.cart - d.orders.length);
+  return `<div class="kp">${K.map(k => `<div class="card"><div class="kh"><span class="ki" style="background:${k[4]};color:${k[5]}">${ic(k[3])}</span><small>${k[0]}</small></div><b>${k[1]}</b>${chg(k[2])}</div>`).join("")}</div>
+<div class="pn c2"><div class="card"><h3>Revenue Overview</h3>${chart(s)}</div>
+<div class="card"><h3>Order Statistics</h3><div class="row" style="flex-wrap:wrap"><div class="dn" style="background:conic-gradient(${cg})"><span><div><b>${tot}</b>Total Pesanan</div></span></div><ul class="lt">${ST.map(x => `<li><i style="background:${col[x]}"></i>${x}<em>${sc[x]} (${tot ? Math.round(sc[x] / tot * 100) : 0}%)</em></li>`).join("")}</ul></div></div></div>
+<div class="pn e2"><div class="card"><h3>Product Performance</h3>${top.map(p => bar(p.nama, p.harga * p.terjual, tm)).join("")}</div>
+<div class="card"><h3>Inventory Status</h3><table style="min-width:0">${inv5.map(p => `<tr><td>${esc(p.nama)}</td><td>${p.stok}</td><td><span class="bg ${p.stok < 1 ? "Out" : p.stok < 20 ? "Low" : "Instock"}">${p.stok < 1 ? "Habis" : p.stok < 20 ? "Menipis" : "Tersedia"}</span></td></tr>`).join("")}</table><p class="mt"><a href="#" onclick="nav('inventory');return false" style="color:var(--pd);font-weight:600;font-size:13px">Lihat semua</a></p></div></div>
+<div class="pn e2"><div class="card"><h3>Customer Metrics</h3><div class="m4"><div><small>Total Pelanggan</small><b>${tc}</b></div><div><small>Pelanggan Baru</small><b>${nw}</b></div><div><small>Pelanggan Berulang</small><b>${rt}</b></div><div><small>Retention Rate</small><b>${tc ? Math.round(rt / tc * 1000) / 10 : 0}%</b></div></div></div>
+<div class="card"><h3>Conversion &amp; Cart</h3><div class="m4" style="grid-template-columns:1fr 1fr"><div><small>Conversion Rate</small><b>${cv}%</b>${spark(s.map(p => ({ v: p.n })), "#16A34A")}</div><div><small>Keranjang Terbengkalai</small><b>${ab}</b><small>${d.stats.visit} kunjungan total</small></div></div></div></div>
+<div class="pn e2"><div class="card"><h3>Recent Orders</h3><div class="tw"><table><thead><tr><th>ID</th><th>Pelanggan</th><th>Tanggal</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${d.orders.slice(0, 5).map(o => `<tr><td>#${esc(o.id)}</td><td>${esc(o.nama)}</td><td>${esc(o.tanggal)}</td><td>${rp(o.total)}</td><td><span class="bg ${o.status}">${o.status}</span></td></tr>`).join("")}</tbody></table></div><p class="mt"><a href="#" onclick="nav('orders');return false" style="color:var(--pd);font-weight:600;font-size:13px">Lihat semua</a></p></div>
+<div class="card"><h3>Top Products</h3>${top.map((p, i) => `<div class="tp"><span class="n">${i + 1}</span><b style="flex:1">${esc(p.nama)}</b><span>${rp(p.harga * p.terjual)}</span><span class="bg Processing">${p.terjual} unit</span></div>`).join("")}</div></div>`
 }
-const ordT = (l, ed) => `<table><tr><th>ID</th><th>Pelanggan</th><th>Tanggal</th><th>Jumlah</th><th>Status</th></tr>${l.map(o => `<tr><td>#${esc(o.id)}</td><td>${esc(o.nama)}</td><td>${esc(o.tanggal)}</td><td>${rp(o.total)}</td><td>${ed ? `<select class="in" style="min-height:36px" aria-label="Status ${esc(o.id)}" onchange="setSt('${esc(o.id)}',this.value)">${ST.map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select>` : `<span class="bg ${o.status}">${o.status}</span>`}</td></tr>`).join("")}</table>`;
-const ordV = d => `<h1 style="font-size:22px;font-family:inherit">Orders</h1><div class="card cv mt tw">${ordT(d.orders, 1)}</div>`;
-async function setSt(id, s) { const r = await api("setStatus", { id, status: s }); toast(r.ok ? "Status diperbarui" : r.err); if (r.ok) adminView() }
-const prV = d => `<h1 style="font-size:22px;font-family:inherit">Products</h1><form class="card cv mt fl col two" onsubmit="return addP(event)"><input id="pn" class="in" placeholder="Nama produk" aria-label="Nama produk" required><select id="pk" class="in" aria-label="Kategori">${KAT.map(k => `<option>${k}</option>`).join("")}</select><input id="ph" class="in" type="number" min="0" placeholder="Harga (Rp)" aria-label="Harga" required><input id="ps" class="in" type="number" min="0" placeholder="Stok" aria-label="Stok" required><button class="btn">Tambah Produk</button></form><div class="card cv mt tw"><table><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th></tr>${d.products.map(p => `<tr><td>${esc(p.nama)}</td><td>${esc(p.kategori)}</td><td>${rp(p.harga)}</td><td>${p.stok}</td></tr>`).join("")}</table></div>`;
-async function addP(e) { e.preventDefault(); const r = await api("saveProduct", { nama: $("#pn").value, kategori: $("#pk").value, harga: +$("#ph").value, stok: +$("#ps").value }); toast(r.ok ? "Produk ditambahkan" : r.err); PROD = (await api("products")).data; adminView() }
+
+/* --- Analytics, Inventory, Reports --- */
+function an(d) {
+  const r = rng(), s = series(d, r), cat = {}, mt = {}; d.products.forEach(p => cat[p.kategori] = (cat[p.kategori] || 0) + p.harga * p.terjual); inR(d.orders, r.s, r.e).forEach(o => mt[o.metode] = (mt[o.metode] || 0) + 1);
+  const cm = Math.max(1, ...Object.values(cat)), mm = Math.max(1, ...Object.values(mt));
+  return `<div class="pn c2"><div class="card"><h3>Pendapatan Harian</h3>${chart(s)}</div><div class="card"><h3>Penjualan per Kategori</h3>${Object.entries(cat).sort((a, b) => b[1] - a[1]).map(([k, v]) => bar(k, v, cm)).join("")}<h3 class="mt">Metode Pembayaran</h3>${Object.entries(mt).map(([k, v]) => bar(k, v, mm, x => x + " order")).join("") || "<small>Belum ada data</small>"}</div></div>`
+}
+function inv() {
+  const L = A.rows.products || [], low = L.filter(p => p.stok > 0 && p.stok < 20).length, out = L.filter(p => p.stok < 1).length;
+  return `<div class="kp"><div class="card"><small>Total produk</small><b>${L.length}</b></div><div class="card"><small>Stok menipis</small><b>${low}</b></div><div class="card"><small>Stok habis</small><b>${out}</b></div><div class="card"><small>Total unit</small><b>${L.reduce((s, p) => s + Number(p.stok), 0)}</b></div></div>
+<div class="card cv mt tw"><table><thead><tr><th>Produk</th><th>Kategori</th><th>Stok (ubah langsung)</th><th>Status</th></tr></thead><tbody>${L.map(p => `<tr><td>${esc(p.nama)}</td><td>${esc(p.kategori)}</td><td><input class="in sel" type="number" min="0" value="${p.stok}" aria-label="Stok ${esc(p.nama)}" style="width:96px" onchange="quick('products',{id:'${p.id}',stok:Math.max(0,Number(this.value))})"></td><td><span class="bg ${p.stok < 1 ? "Out" : p.stok < 20 ? "Low" : "Instock"}">${p.stok < 1 ? "Habis" : p.stok < 20 ? "Menipis" : "Tersedia"}</span></td></tr>`).join("")}</tbody></table></div>`
+}
+function rep(d) {
+  const r = rng(), cur = inR(d.orders, r.s, r.e);
+  return `<div class="card cv"><h3>Ringkasan Periode</h3><table style="min-width:0"><tr><td>Total pesanan</td><td><b>${cur.length}</b></td></tr><tr><td>Pendapatan (tanpa batal)</td><td><b>${rp(sumRev(cur))}</b></td></tr>${ST.map(x => `<tr><td>${x}</td><td>${cur.filter(o => o.status === x).length}</td></tr>`).join("")}</table></div><div class="card cv mt"><h3>Ekspor Data (CSV)</h3><div class="row" style="flex-wrap:wrap">${["orders", "products", "customers", "discounts", "reviews"].map(e => `<button class="btn o sm" onclick="csv('${e}')">${ENT[e].t}</button>`).join("")}</div></div>`
+}
+async function csv(e) {
+  const r = await api("list", { e }); if (!r.ok) return toast(r.err); const E = ENT[e], h = [E.key, ...E.f.map(f => f.k).filter(k => k !== E.key)];
+  const q = v => { v = String(v ?? ""); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"' };
+  const t = [h.map(q).join(","), ...r.data.map(x => h.map(k => q(x[k])).join(","))].join("\n"), a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = e + ".csv"; a.click()
+}
+
+/* --- CRUD generik --- */
+const lbl = (E, c) => (E.f.find(x => x.k === c) || { l: { id: "ID", tanggal: "Tanggal", tgl: "Tgl Daftar" }[c] || c }).l;
+function cell(e, r, c) {
+  const v = r[c];
+  if (e === "orders" && c === "status") return `<select class="in sel" aria-label="Status ${esc(r.id)}" onchange="quick('orders',{id:'${esc(r.id)}',status:this.value})">${ST.map(x => `<option ${x === v ? "selected" : ""}>${x}</option>`).join("")}</select>`;
+  if ((ENT[e].m || []).includes(c) || c === "min_belanja") return rp(v || 0);
+  if (c === "status" || c === "aktif") return `<span class="bg ${bcl(v)}">${esc(v)}</span>`;
+  if (c === "rating") return "★ " + esc(v);
+  if (e === "discounts" && c === "nilai") return r.tipe === "persen" ? v + "%" : rp(v);
+  return esc(String(v ?? "").slice(0, 60))
+}
+function crud(e) {
+  const E = ENT[e], L = (A.rows || {})[e] || [];
+  return `<div class="hd"><input class="in" placeholder="Cari…" aria-label="Cari data" oninput="qf(this.value)" style="max-width:240px"><button class="btn" onclick="openF('${e}')">${ic("plus")} Tambah</button></div>
+<div class="card cv mt tw"><table><thead><tr>${E.c.map(c => `<th>${lbl(E, c)}</th>`).join("")}<th>Aksi</th></tr></thead><tbody id="tb">${L.map(r => `<tr data-s="${esc(JSON.stringify(r).toLowerCase())}">${E.c.map(c => `<td>${cell(e, r, c)}</td>`).join("")}<td style="white-space:nowrap"><button class="ib" style="display:inline-grid" aria-label="Edit" onclick="openF('${e}','${esc(r[E.key])}')">${ic("edit")}</button><button class="ib" style="display:inline-grid;color:var(--bad)" aria-label="Hapus" onclick="askDel('${e}','${esc(r[E.key])}')">${ic("trash")}</button></td></tr>`).join("") || `<tr><td colspan="9">Belum ada data. Klik Tambah.</td></tr>`}</tbody></table></div>`
+}
+const qf = v => { v = v.toLowerCase(); document.querySelectorAll("#tb tr[data-s]").forEach(r => r.hidden = !r.dataset.s.includes(v)) };
+const modal = h => { $("#md").innerHTML = `<div class="card" role="dialog" aria-modal="true">${h}</div>`; $("#md").classList.add("on") }, closeM = () => { const m = $("#md"); m && m.classList.remove("on") };
+addEventListener("keydown", e => { if (e.key === "Escape") closeM() });
+function fld(f, v, dis) {
+  const id = "f_" + f.k, a = `id="${id}" name="${f.k}" class="in" ${f.r ? "required" : ""} ${dis ? "disabled" : ""}`; let i;
+  if (f.t === "select") i = `<select ${a}>${f.o.map(o => `<option ${String(o) === String(v) ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  else if (f.t === "textarea") i = `<textarea ${a} rows="3" style="padding:10px 14px;min-height:80px">${esc(v)}</textarea>`;
+  else i = `<input ${a} type="${f.t}" value="${esc(v)}" ${f.t === "number" ? (f.k === "rating" ? 'min="1" max="5"' : 'min="0"') + ' step="any"' : ""}>`;
+  return `<div><label for="${id}">${f.l}${f.r ? " *" : ""}</label>${i}</div>`
+}
+function openF(e, id) {
+  const E = ENT[e], r = id !== undefined ? (A.rows[e] || []).find(x => String(x[E.key]) === String(id)) : null;
+  modal(`<h2 style="font-size:20px;margin-bottom:14px">${r ? "Edit" : "Tambah"} ${E.t}</h2><form class="fl" onsubmit="return saveF(event,'${e}')">${E.f.map(f => fld(f, r ? r[f.k] ?? "" : "", r && f.k === E.key)).join("")}${r ? `<input type="hidden" name="${E.key}" value="${esc(r[E.key])}">` : ""}<div class="er" id="fe" role="alert"></div><div class="row"><button class="btn" style="flex:1">Simpan</button><button type="button" class="btn o" onclick="closeM()">Batal</button></div></form>`)
+}
+async function saveF(ev, e) {
+  ev.preventDefault(); const E = ENT[e], fd = new FormData(ev.target), row = {};
+  E.f.forEach(f => { if (fd.has(f.k)) row[f.k] = f.t === "number" ? Number(fd.get(f.k)) : String(fd.get(f.k)).trim() }); if (fd.has(E.key)) row[E.key] = fd.get(E.key);
+  const r = await api("save", { e, row }); if (!r.ok) return $("#fe").textContent = r.err; closeM(); toast("Tersimpan"); await load(e); drawAdmin()
+}
+async function quick(e, row) { const r = await api("save", { e, row }); toast(r.ok ? "Tersimpan" : r.err); if (r.ok) { await load(e); drawAdmin() } }
+function askDel(e, id) { modal(`<h2 style="font-size:20px">Hapus data?</h2><p class="mt">Data <b>${esc(id)}</b> akan dihapus permanen.</p><div class="row mt"><button class="btn" style="background:var(--bad);color:#fff;flex:1" onclick="doDel('${e}','${esc(id)}')">Hapus</button><button class="btn o" onclick="closeM()">Batal</button></div>`) }
+async function doDel(e, id) { const r = await api("delete", { e, id }); closeM(); toast(r.ok ? "Dihapus" : r.err); if (r.ok) { await load(e); drawAdmin() } }
 
 if ("serviceWorker" in navigator && !IS_PREVIEW && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
 route();
